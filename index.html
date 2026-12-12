@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Voidstrake · Frostgrat</title>
+    <link rel="icon" href="./mark.svg" />
+  </head>
+  <body class="atHome">
+    <svg
+      style="position: absolute; width: 0; height: 0"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <symbol id="lock" viewBox="0 0 24 24">
+          <rect x="5" y="10" width="14" height="11" rx="2" />
+          <path d="M8 10V7a4 4 0 018 0v3M12 14v3" />
+        </symbol>
+        <symbol id="play" viewBox="0 0 24 24">
+          <path d="M5 3V21L20 12Z" fill="currentColor" />
+        </symbol>
+        <symbol id="back" viewBox="0 0 24 24">
+          <path d="M19 12H4M11 5l-7 7 7 7" />
+        </symbol>
+        <symbol id="volume" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-4v14l-5-4H3ZM16 8q4 4 0 8M19 5q7 7 0 14" />
+        </symbol>
+        <symbol id="mute" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-4v14l-5-4H3ZM16 9l6 6m0-6-6 6" />
+        </symbol>
+        <symbol id="expand" viewBox="0 0 24 24">
+          <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" />
+        </symbol>
+        <symbol id="settings" viewBox="0 0 24 24">
+          <path d="M3 7h3m5 0h10M3 17h10m5 0h3" />
+          <circle cx="8.5" cy="7" r="2.5" />
+          <circle cx="15.5" cy="17" r="2.5" />
+        </symbol>
+        <symbol id="pause" viewBox="0 0 24 24">
+          <path stroke-width="4" d="M8 6v12m8-12v12" />
+        </symbol>
+        <symbol id="shield" viewBox="0 0 24 24">
+          <path d="M12 2 3 6v5q1 7 9 11 8-4 9-11V6Z" />
+          <path d="M7 9q0 5 5 8" />
+        </symbol>
+        <symbol id="cup" viewBox="0 0 24 24">
+          <path
+            d="M6 3H18V9a6 6 0 1 1-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7M12 15v5m-5 1h10"
+          />
+        </symbol>
+        <symbol id="bolt" viewBox="0 0 24 24">
+          <path d="M14 2 4 14h7l-1 8 10-13h-7Z" />
+        </symbol>
+        <symbol id="flare" viewBox="0 0 24 24">
+          <path d="M4 13 14 3l7-1-1 7-10 10ZM4 17l-2 2m5 1-2 2M11 7l6 6" />
+        </symbol>
+        <symbol id="mouse" viewBox="0 0 24 24">
+          <rect x="4" y="1" width="16" height="22" rx="8" />
+          <path d="M4 10h16M12 1v9" />
+          <path d="M6 8a6 6 0 0 1 5-6v6Z" fill="currentColor" />
+        </symbol>
+      </defs>
+    </svg>
+    <section id="title">
+      <div class="topline">
+        <div class="record">
+          <svg><use href="#cup" /></svg>
+          <div><span data-t="high"></span><b id="record">000000</b></div>
+        </div>
+        <nav>
+          <div id="languages">
+            <button id="de" lang="de" aria-label="Deutsch">DE</button
+            ><button id="en" lang="en" aria-label="English">EN</button>
+          </div>
+          <button id="titleSound">
+            <svg><use href="#volume" /></svg></button
+          ><button id="titleFull" data-tip="fullscreen">
+            <svg><use href="#expand" /></svg>
+          </button>
+        </nav>
+      </div>
+      <div id="hero">
+        <div class="wordmark">VOID<span>STRAKE</span></div>
+        <div id="tagline"><span></span><b id="progress"></b><span></span></div>
+        <div class="actions">
+          <button id="launch" disabled>
+            <svg><use href="#play" /></svg><span data-t="start"></span
+            ><kbd>↵</kbd>
+          </button>
+          <button id="configure">
+            <svg><use href="#settings" /></svg><span data-t="settings"></span>
+          </button>
+          <button id="fresh" data-t="restart" hidden></button>
+          <button id="assist" role="switch" aria-checked="true">
+            <span
+              ><strong data-t="assist"></strong
+              ><small data-t="assistHint"></small></span
+            ><i></i>
+          </button>
+        </div>
+      </div>
+      <div id="journey">
+        <div class="routeHead">
+          <b data-t="worlds"></b><i></i><span id="routeIndex"></span>
+        </div>
+        <div id="worlds"></div>
+      </div>
+    </section>
+    <main>
+      <header>
+        <h1><img src="./mark.svg" alt="" />VOID<span>STRAKE</span></h1>
+        <div class="sector">
+          <b id="number">SEKTOR 01</b><i></i
+          ><strong id="name">Frostgrat</strong>
+        </div>
+        <nav>
+          <button
+            id="sound"
+            title="Ton ausschalten"
+            aria-label="Ton ausschalten"
+          >
+            <svg><use href="#volume" /></svg>
+          </button>
+          <button
+            id="options"
+            data-tip="settings"
+            title="Einstellungen"
+            aria-label="Einstellungen"
+          >
+            <svg><use href="#settings" /></svg>
+          </button>
+          <button
+            id="full"
+            data-tip="fullscreen"
+            title="Vollbild"
+            aria-label="Vollbild"
+          >
+            <svg><use href="#expand" /></svg>
+          </button>
+          <button
+            id="pauseButton"
+            data-tip="pause"
+            title="Pause (Esc)"
+            aria-label="Pause"
+          >
+            <svg><use href="#pause" /></svg>
+          </button>
+        </nav>
+      </header>
+      <section id="stage" aria-label="Spielfeld">
+        <canvas
+          aria-label="Fliege durch das leuchtende Tor rechts. Nutze Lücken im Fels oder erweitere sie mit Flare."
+        ></canvas>
+        <div class="hud">
+          <div class="energy">
+            <svg><use href="#shield" /></svg>
+            <div class="meter"><div id="fill"></div></div>
+            <b id="energy">100</b>
+          </div>
+          <div class="points">
+            <b id="points">000000</b>
+            <div>
+              <svg><use href="#cup" /></svg><span id="best">000000</span>
+            </div>
+          </div>
+          <div class="weapons">
+            <span id="primary"
+              ><svg><use href="#bolt" /></svg>Fusion
+              <span
+                id="charge"
+                class="meter"
+                role="meter"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="100"
+                aria-label="Fusion-Energie"
+                ><i></i></span
+              ><b>∞</b></span
+            ><i></i
+            ><span id="secondary"
+              ><svg><use href="#flare" /></svg
+              ><span id="specialName">Flare</span> <b id="ammo">6</b></span
+            >
+          </div>
+          <div class="warp">
+            <svg viewBox="0 0 24 24"><path d="M3 5l7 7-7 7M12 5l7 7-7 7" /></svg
+            ><span id="jumpLabel" data-t="jump">Sprung</span
+            ><b id="jumpTime">H</b>
+          </div>
+          <div id="finalGoal" hidden data-t="finalGoal"></div>
+          <div id="exit">ZIEL</div>
+          <div id="reticle" hidden></div>
+        </div>
+        <div id="loading" data-t="loading">Systemstart …</div>
+      </section>
+      <footer>
+        <div class="keys">
+          <div id="movement">
+            <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Schub
+          </div>
+          <div id="stopKey"><kbd>X</kbd> Stopp</div>
+          <div id="left">
+            <svg><use href="#mouse" /></svg> Fusion
+          </div>
+          <div id="right">
+            <svg style="transform: scaleX(-1)"><use href="#mouse" /></svg> Flare
+          </div>
+          <div id="wheel"><kbd>Q</kbd> Spezial</div>
+          <div><kbd>Esc</kbd> Pause</div>
+        </div>
+        <button id="scheme">
+          <em></em><span>Modern</span><svg><use href="#settings" /></svg>
+        </button>
+      </footer>
+    </main>
+    <div id="cover" hidden>
+      <article role="dialog" aria-modal="true" aria-labelledby="heading">
+        <small id="overline"></small>
+        <h2 id="heading"></h2>
+        <p id="info"></p>
+        <div id="preferences">
+          <div id="tabs">
+            <button data-t="flight" data-tab="flight"></button
+            ><button data-t="bindings" data-tab="mapping"></button
+            ><button data-t="audio" data-tab="mix"></button>
+          </div>
+          <div id="flight">
+            <label
+              ><span data-t="language"></span
+              ><select id="lang">
+                <option value="de">Deutsch</option>
+                <option value="en">English</option>
+              </select></label
+            >
+            <label
+              ><span data-t="controls"></span
+              ><select id="mode">
+                <option value="modern" data-t="modern"></option>
+                <option value="classic" data-t="classic"></option></select
+            ></label>
+            <label
+              ><span data-t="assist"></span
+              ><input id="assisted" type="checkbox"
+            /></label>
+            <label
+              ><span data-t="drag"></span
+              ><input id="drag" type="range" min="1" max="10" /><output></output
+            ></label>
+            <label
+              ><span data-t="thrust"></span
+              ><input
+                id="thrust"
+                type="range"
+                min="1"
+                max="10" /><output></output
+            ></label>
+            <label
+              ><span data-t="rule"></span
+              ><select id="rule">
+                <option value="rush">Hit + Run</option>
+                <option value="clear">Rampage</option>
+              </select></label
+            >
+            <label
+              ><span data-t="difficulty"></span
+              ><select id="difficulty">
+                <option value="easy" data-t="easy"></option>
+                <option value="normal" data-t="normal"></option>
+                <option value="hard" data-t="hard"></option></select
+            ></label>
+            <p id="description"></p>
+          </div>
+          <div id="mapping" hidden>
+            <div id="bindings"></div>
+            <p data-t="remap"></p>
+            <p data-t="hint"></p>
+          </div>
+          <div id="mix" hidden>
+            <div class="channel">
+              <label for="music" data-t="music"></label
+              ><input
+                id="music"
+                type="range"
+                min="0"
+                max="100"
+              /><output></output><button id="musicMute"></button>
+            </div>
+            <div class="channel">
+              <label for="fx" data-t="fx"></label
+              ><input id="fx" type="range" min="0" max="100" /><output></output
+              ><button id="fxMute"></button>
+            </div>
+            <button id="toggleSound"></button>
+          </div>
+        </div>
+        <div id="sectors" hidden></div>
+        <button id="resume"></button
+        ><button id="restart" data-t="restart"></button>
+        <button id="home" data-t="home"></button>
+      </article>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
